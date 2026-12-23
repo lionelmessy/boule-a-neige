@@ -121,7 +121,7 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
   <p id="hint">Touche la boule à neige</p>
   <section id="tv" aria-label="Le Petit Pêcheur de Manon Lisa, lecteur Spotify"><div id="player"></div></section>
   <a id="song" href="https://www.youtube.com/watch?v=8jtA-uYv5Aw" target="_blank" rel="noopener">Voir le clip en entier</a>
-  <audio id="msg" src="message.mp3" preload="auto"></audio>
+  <audio id="msg" src="voix.mp3" preload="auto"></audio>
 </main>
 <script>
 {
@@ -142,27 +142,25 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
   const g = $('globe'), msg = $('msg'), hint = $('hint');
   const label = x => hint.textContent = x;
   g.addEventListener('click', () => {
-    if (!msg.paused) { msg.pause(); return; }
+    if (!msg.paused) { msg.pause(); if (ready) song.pause(); return; }
     g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
     $('flakes').innerHTML = flakes(80, true);
     clearTimeout(t);
     t = setTimeout(() => { g.classList.remove('shake'); $('flakes').innerHTML = flakes(26); }, 4500);
-    clearTimeout(wait);
-    if (ready) song.pause();
+    if (ready) song.play(); else fallback();
     msg.currentTime = 0;
     msg.play().catch(() => label('Le son n’a pas démarré, touche encore la boule'));
   });
-  // Lecteur officiel Spotify : la chanson démarre quand le petit pêcheur a fini de parler
-  let song = null, ready = false, wait;
+  // Lecteur officiel Spotify : la chanson et la voix démarrent ensemble, au toucher de la boule
+  let song = null, ready = false, playing = false;
   const fallback = () => $('song').classList.add('go');
   window.onSpotifyIframeApiReady = api => {
     api.createController($('player'), {uri: 'spotify:track:3iIakZIJaIpxxpQuDN7ETx', width: '100%', height: 152}, c => {
       song = c;
       c.addListener('ready', () => { ready = true; });
       c.addListener('playback_update', e => {
-        if (e.data.isPaused || !e.data.position) return;
-        clearTimeout(wait);
-        if (msg.ended) label('Et voilà la chanson !');
+        playing = !e.data.isPaused && e.data.position > 0;
+        if (playing && msg.ended) label('Et voilà la chanson !');
       });
     });
   };
@@ -171,11 +169,7 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
   api.onerror = fallback;
   document.head.append(api);
   $('song').addEventListener('click', () => { msg.pause(); if (ready) song.pause(); });
-  msg.addEventListener('ended', () => {
-    if (!ready) return fallback();
-    song.play();
-    wait = setTimeout(() => label('Appuie sur lecture pour lancer la chanson'), 4000);
-  });
+  msg.addEventListener('ended', () => label(playing ? 'Et voilà la chanson !' : 'Appuie sur lecture pour lancer la chanson'));
   msg.addEventListener('play', () => label('Monte le son !'));
   msg.addEventListener('pause', () => msg.ended || label('Touche la boule pour réécouter'));
 }
