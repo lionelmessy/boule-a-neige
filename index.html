@@ -19,12 +19,8 @@ h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.08;font-weight:800;max-
 #globe svg{display:block;width:100%;height:auto;overflow:visible}
 p{margin:0;position:relative;z-index:2;color:var(--deep)}
 .when{color:var(--snow);margin-top:12px;font-size:18px}
-a{position:relative;z-index:2;background:var(--red);color:var(--snow);text-decoration:none;font-weight:800;padding:12px 24px;border-radius:99px;min-height:48px}
-a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
 #tv{position:relative;z-index:2;width:min(92vw,460px);height:152px;border-radius:14px;overflow:hidden}
 #tv iframe{display:block;width:100%;border:0}
-.go{animation:pulse .8s ease-in-out infinite alternate}
-@keyframes pulse{to{transform:scale(1.1)}}
 .hills{position:absolute;inset:auto 0 0;width:100%;height:47%;z-index:0}
 .sky{position:absolute;inset:0;z-index:1;pointer-events:none}
 .sky i{position:absolute;top:-12px;border-radius:50%;background:var(--snow);opacity:.8;animation:fall linear infinite}
@@ -120,8 +116,7 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
   </button>
   <p id="hint">Touche la boule à neige</p>
   <section id="tv" aria-label="Le Petit Pêcheur de Manon Lisa, lecteur Spotify"><div id="player"></div></section>
-  <a id="song" href="https://www.youtube.com/watch?v=8jtA-uYv5Aw" target="_blank" rel="noopener">Voir le clip en entier</a>
-  <audio id="msg" src="voix.mp3" preload="auto"></audio>
+  <audio id="msg" src="pecheur.mp3" preload="auto"></audio>
 </main>
 <script>
 {
@@ -147,13 +142,12 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
     $('flakes').innerHTML = flakes(80, true);
     clearTimeout(t);
     t = setTimeout(() => { g.classList.remove('shake'); $('flakes').innerHTML = flakes(26); }, 4500);
-    if (ready) song.play(); else fallback();
     msg.currentTime = 0;
     msg.play().catch(() => label('Le son n’a pas démarré, touche encore la boule'));
+    if (ready) song.play();
   });
   // Lecteur officiel Spotify : la chanson et la voix démarrent ensemble, au toucher de la boule
   let song = null, ready = false, playing = false;
-  const fallback = () => $('song').classList.add('go');
   window.onSpotifyIframeApiReady = api => {
     api.createController($('player'), {uri: 'spotify:track:3iIakZIJaIpxxpQuDN7ETx', width: '100%', height: 152}, c => {
       song = c;
@@ -166,9 +160,7 @@ a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
   };
   const api = document.createElement('script');
   api.src = 'https://open.spotify.com/embed/iframe-api/v1';
-  api.onerror = fallback;
   document.head.append(api);
-  $('song').addEventListener('click', () => { msg.pause(); if (ready) song.pause(); });
   msg.addEventListener('ended', () => label(playing ? 'Et voilà la chanson !' : 'Appuie sur lecture pour lancer la chanson'));
   msg.addEventListener('play', () => label('Monte le son !'));
   msg.addEventListener('pause', () => msg.ended || label('Touche la boule pour réécouter'));
