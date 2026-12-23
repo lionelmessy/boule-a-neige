@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Une surprise de Noël</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--red:#c9213b;--deep:#a3142d;--snow:#fff8f3;--pink:#ffc9cf;--pine:#1d6b52}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--snow);font:600 17px/1.4 Grandstander,"Chalkboard SE","Comic Sans MS",sans-serif;overflow-x:clip}
+main{position:relative;min-height:100%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,1.9vh,20px);padding:24px 20px 32px;text-align:center}
+h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.08;font-weight:800;max-width:13em;text-wrap:balance;position:relative;z-index:2}
+#globe{position:relative;z-index:2;appearance:none;border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;width:min(84vw,48vh,440px);min-width:260px;border-radius:40px;-webkit-tap-highlight-color:transparent}
+#globe:focus-visible{outline:4px solid var(--snow);outline-offset:6px}
+#globe svg{display:block;width:100%;height:auto;overflow:visible}
+p{margin:0;position:relative;z-index:2;color:var(--deep)}
+.when{color:var(--snow);margin-top:12px;font-size:18px}
+a{position:relative;z-index:2;background:var(--red);color:var(--snow);text-decoration:none;font-weight:800;padding:12px 24px;border-radius:99px;min-height:48px}
+a:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+#tv{position:relative;z-index:2;width:min(92vw,520px);aspect-ratio:16/9;min-height:200px;background:#12304f;border:6px solid var(--red);border-radius:20px;overflow:hidden}
+#tv iframe,#yt{display:block;width:100%;height:100%;border:0}
+a[hidden]{display:none}
+.go{animation:pulse .8s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.1)}}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:47%;z-index:0}
+.sky{position:absolute;inset:0;z-index:1;pointer-events:none}
+.sky i{position:absolute;top:-12px;border-radius:50%;background:var(--snow);opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,110vh)}}
+.fl{animation:drop linear infinite}
+@keyframes drop{from{transform:translate(0,-60px)}to{transform:translate(12px,330px)}}
+.man{transform-origin:200px 300px;animation:sway 2.4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.note{animation:bob 1.8s ease-in-out infinite alternate}
+.note.b{animation-delay:-.9s}
+@keyframes bob{to{transform:translateY(-12px)}}
+.shake svg{animation:shake .7s ease-in-out}
+@keyframes shake{20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.sky{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <svg class="hills" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 30Q100 0 210 26T400 20V200H0Z" fill="#ffc9cf"/>
+    <path d="M0 70Q130 40 260 62T400 56V200H0Z" fill="#fff8f3"/>
+  </svg>
+
+  <header>
+    <h1>Coucou Camille !<br>Je t’emmène au concert de Manon Lisa</h1>
+    <p class="when">Samedi 13 mars à 20h30<br>La Clef, Saint-Germain-en-Laye</p>
+  </header>
+
+  <button id="globe" type="button" aria-label="Écouter le petit pêcheur">
+    <svg viewBox="0 0 400 440" aria-hidden="true">
+      <defs>
+        <linearGradient id="night" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3f6b"/><stop offset="1" stop-color="#4f8fb0"/></linearGradient>
+        <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#23805f"/><stop offset="1" stop-color="#124a3a"/></linearGradient>
+        <clipPath id="ball"><circle cx="200" cy="185" r="172"/></clipPath>
+      </defs>
+      <ellipse cx="206" cy="428" rx="160" ry="12" fill="#e9b3b8"/>
+      <g clip-path="url(#ball)">
+        <rect width="400" height="400" fill="url(#night)"/>
+        <circle cx="292" cy="92" r="25" fill="#fff3c9"/>
+        <path d="M150 0L60 330H340L250 0Z" fill="#fff3c9" opacity=".16"/>
+        <path d="M0 265Q110 215 210 255T400 240V400H0Z" fill="#a9d2e0"/>
+        <g id="trees"></g>
+        <path d="M0 278Q50 268 100 278T200 278T300 278T400 278V400H0Z" fill="#2f7f9f"/>
+        <path d="M60 296q14-7 28 0M300 292q14-7 28 0M270 336q14-7 28 0" fill="none" stroke="#8fd0de" stroke-width="4" stroke-linecap="round"/>
+        <!-- guirlande -->
+        <path d="M24 92Q110 150 200 104T380 96" fill="none" stroke="#12304f" stroke-width="3"/>
+        <g id="bulbs"></g>
+        <g class="man">
+          <!-- canne à pêche -->
+          <path d="M268 222Q300 150 330 128" fill="none" stroke="#e8b06a" stroke-width="5" stroke-linecap="round"/>
+          <path d="M330 128Q338 190 326 238" fill="none" stroke="#fff" stroke-width="1.8"/>
+          <g transform="translate(326 252)"><path d="M0-18Q20 0 0 20Q-20 0 0-18Z" fill="#ff9a4d"/><path d="M0 16L-12 32H12Z" fill="#f07a2b"/><circle cx="-4" cy="-5" r="2.6" fill="#3a2015"/></g>
+          <!-- ciré jaune -->
+          <path d="M156 290Q150 224 182 216H218Q250 224 244 290Z" fill="#ffc93c"/>
+          <path d="M218 216Q250 224 244 290H222Q230 250 212 216Z" fill="#e5a41f"/>
+          <path d="M200 226V280" stroke="#c98a12" stroke-width="3"/><circle cx="208" cy="242" r="4" fill="#fff8f3"/><circle cx="208" cy="262" r="4" fill="#fff8f3"/>
+          <path d="M238 238Q258 244 268 224" fill="none" stroke="#e5a41f" stroke-width="19" stroke-linecap="round"/><circle cx="270" cy="218" r="10" fill="#f6c3a0"/>
+          <path d="M162 238Q138 252 134 226" fill="none" stroke="#ffc93c" stroke-width="19" stroke-linecap="round"/><circle cx="133" cy="217" r="10" fill="#f6c3a0"/>
+          <!-- tête -->
+          <circle cx="150" cy="178" r="10" fill="#f6c3a0"/><circle cx="250" cy="178" r="10" fill="#e8ab86"/>
+          <ellipse cx="200" cy="174" rx="50" ry="46" fill="#f6c3a0"/>
+          <!-- barbe -->
+          <path d="M150 172Q148 232 200 238Q252 232 250 172Q240 194 222 190Q200 180 178 190Q160 194 150 172Z" fill="#8a4f2c"/>
+          <path d="M250 172Q252 232 200 238Q232 218 234 191Q245 188 250 172Z" fill="#6f3d20"/>
+          <ellipse cx="200" cy="209" rx="12" ry="9" fill="#7c1f2c"/><ellipse cx="200" cy="214" rx="8" ry="4" fill="#f58a94"/>
+          <path d="M200 194Q184 184 172 198Q188 206 200 198Q212 206 228 198Q216 184 200 194Z" fill="#a4643b"/>
+          <circle cx="200" cy="182" r="8" fill="#ec9c7c"/>
+          <path d="M172 170q8-10 16 0M212 170q8-10 16 0" fill="none" stroke="#3a2015" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="164" cy="182" r="8" fill="#f0897f" opacity=".6"/><circle cx="236" cy="182" r="8" fill="#f0897f" opacity=".6"/>
+          <!-- barque -->
+          <path d="M96 268Q200 288 304 268Q296 324 256 326H144Q104 324 96 268Z" fill="#d92b45"/>
+          <path d="M101 288Q200 308 299 288L296 298Q200 318 104 298Z" fill="#fff8f3"/>
+          <path d="M256 326Q296 324 304 268L286 271Q280 314 240 326Z" fill="#a3142d" opacity=".6"/>
+          <path d="M92 266Q200 288 308 266" fill="none" stroke="#7a4a2c" stroke-width="8" stroke-linecap="round"/>
+          <!-- bonnet -->
+          <path d="M150 144Q164 76 224 88q34 8 40 44-22-20-24 8z" fill="#d92b45"/><path d="M224 88q34 8 40 44-22-20-24 8l-22 2q14-28 6-54z" fill="#a3142d"/>
+          <rect x="142" y="132" width="112" height="22" rx="11" fill="#fff8f3"/><circle cx="265" cy="136" r="13" fill="#fff8f3"/>
+        </g>
+        <g fill="#ffd35c">
+          <g class="note"><ellipse cx="82" cy="196" rx="10" ry="8"/><path d="M87 196v-38l24-6v12l-18 5v27z"/></g>
+          <g class="note b"><ellipse cx="116" cy="150" rx="8" ry="6"/><path d="M120 150v-30q14 5 12 20-4-8-8-8v18z"/></g>
+        </g>
+        <path d="M0 318Q50 308 100 318T200 318T300 318T400 318V400H0Z" fill="#3f9ab5"/>
+        <g id="flakes" fill="#fff"></g>
+      </g>
+      <circle cx="200" cy="185" r="172" fill="none" stroke="#fff" stroke-width="6" opacity=".85"/>
+      <path d="M58 150Q74 76 138 46" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" opacity=".6"/>
+      <path d="M88 330H312L342 404Q344 424 324 424H76Q56 424 58 404Z" fill="url(#wood)"/>
+      <path d="M80 326q14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-14 28 0 14-10 22 2v16H78z" fill="#fff8f3"/>
+      <text x="200" y="395" text-anchor="middle" font-size="35" font-weight="800" fill="#fff8f3">Joyeux Noël</text>
+    </svg>
+  </button>
+  <p id="hint">Touche la boule à neige</p>
+  <section id="tv" aria-label="Le Petit Pêcheur, clip officiel de Manon Lisa"><div id="yt"></div></section>
+  <a id="song" href="https://www.youtube.com/watch?v=8jtA-uYv5Aw" target="_blank" rel="noopener" hidden>Ouvrir le clip sur YouTube</a>
+  <audio id="msg" src="message.mp3" preload="auto"></audio>
+</main>
+<script>
+{
+  const $ = i => document.getElementById(i), r = (a, b) => a + Math.random() * (b - a);
+  const tree = ([x, y, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="-8" width="12" height="16" fill="#6b4029"/><path d="M0-110L28-66H14L38-34H20L46 0H-46L-20-34H-38L-14-66H-28Z" fill="#1d6b52"/><path d="M0-110L28-66H14L38-34H20L46 0H8Z" fill="#124a3a"/><path d="M0-110L16-84Q6-90 0-82-6-90-16-84Z" fill="#fff8f3"/></g>`;
+  $('trees').innerHTML = [[60, 290, .9], [108, 284, .65], [340, 290, 1], [296, 280, .6]].map(tree).join('');
+  $('bulbs').innerHTML = [[62, 113], [105, 124], [150, 120], [252, 91], [298, 91], [342, 96]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y + 8}" rx="6" ry="9" fill="${['#ffd35c', '#ff7d8c', '#7fe0b4'][i % 3]}"/>`).join('');
+  const flakes = (n, fast) => Array.from({length: n}, () => {
+    const d = fast ? r(1.2, 2.6) : r(5, 10);
+    return `<circle class="fl" cx="${r(20, 380)}" cy="${r(0, 60)}" r="${r(2, 5)}" style="animation-duration:${d}s;animation-delay:${-r(0, d)}s"/>`;
+  }).join('');
+  $('flakes').innerHTML = flakes(26);
+  $('sky').innerHTML = Array.from({length: 24}, () => {
+    const d = r(8, 16), s = r(4, 9);
+    return `<i style="left:${r(0, 100)}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${-r(0, d)}s"></i>`;
+  }).join('');
+  let t;
+  const g = $('globe'), msg = $('msg'), hint = $('hint');
+  const label = x => hint.textContent = x;
+  g.addEventListener('click', () => {
+    if (!msg.paused) { msg.pause(); return; }
+    g.classList.remove('shake'); void g.offsetWidth; g.classList.add('shake');
+    $('flakes').innerHTML = flakes(80, true);
+    clearTimeout(t);
+    t = setTimeout(() => { g.classList.remove('shake'); $('flakes').innerHTML = flakes(26); }, 4500);
+    if (ready) yt.pauseVideo();
+    msg.currentTime = 0;
+    msg.play().catch(() => label('Le son n’a pas démarré, touche encore la boule'));
+  });
+  // Lecteur officiel YouTube : la chanson démarre quand le petit pêcheur a fini de parler
+  let yt = null, ready = false, wait;
+  const fallback = () => { $('song').hidden = false; $('song').classList.add('go'); };
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('yt', {
+      videoId: '8jtA-uYv5Aw',
+      playerVars: {playsinline: 1, rel: 0, hl: 'fr'},
+      events: {
+        onReady: () => { ready = true; },
+        onError: fallback,
+        onStateChange: e => {
+          if (e.data === YT.PlayerState.PLAYING) { clearTimeout(wait); msg.pause(); label('Et voilà la chanson !'); }
+        }
+      }
+    });
+  };
+  const api = document.createElement('script');
+  api.src = 'https://www.youtube.com/iframe_api';
+  api.onerror = fallback;
+  document.head.append(api);
+  msg.addEventListener('ended', () => {
+    $('tv').scrollIntoView({behavior: 'smooth', block: 'center'});
+    if (!ready) return fallback();
+    yt.playVideo();
+    wait = setTimeout(() => label('Appuie sur lecture pour lancer la chanson'), 3000);
+  });
+  msg.addEventListener('play', () => label('Monte le son !'));
+  msg.addEventListener('pause', () => msg.ended || label('Touche la boule pour réécouter'));
+}
+</script>
+</body>
+</html>
